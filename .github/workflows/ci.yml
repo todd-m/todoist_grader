@@ -1,5 +1,6 @@
 # Standard CI workflow — copy to .github/workflows/ci.yml unchanged.
 # Auto-detects Python (requirements.txt) and Node (package-lock.json),
+# reads the Python version from .python-version (required in Python projects),
 # installs dependencies, then runs `make ci`.
 name: CI
 
@@ -12,13 +13,13 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python
         if: ${{ hashFiles('requirements.txt') != '' }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version-file: .python-version
           cache: pip
 
       - name: Install Python dependencies
@@ -29,9 +30,9 @@ jobs:
 
       - name: Set up Node
         if: ${{ hashFiles('package-lock.json') != '' }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: "26"
           cache: npm
 
       - name: Install Node dependencies

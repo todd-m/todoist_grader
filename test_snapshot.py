@@ -942,7 +942,7 @@ class TestRenderPage:
 
     def test_contains_chartjs_cdn(self):
         html = graph.render_page([[({"labels": [], "datasets": []}, "")]], "Test")
-        assert "cdn.jsdelivr.net/npm/chart.js" in html
+        assert "cdn.jsdelivr.net/npm/chart.js@4.6.3" in html
 
     def test_page_title_in_title_tag_and_h1(self):
         html = graph.render_page([[({"labels": [], "datasets": []}, "")]], "My Page")
