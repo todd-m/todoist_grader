@@ -75,7 +75,7 @@ def render_page(groups: list[list[tuple[dict, str]]], title: str) -> str:
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{escaped_title}</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3"></script>
   <style>
     :root {{
       --bg: #ffffff;
